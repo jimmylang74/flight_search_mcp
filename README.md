@@ -39,6 +39,8 @@
 - `FLIGHT_MCP_HOST`：监听地址（默认 `0.0.0.0`）
 - `FLIGHT_MCP_PORT`：监听端口（默认 `8003`）
 
+说明：当前版本为内网使用场景，已关闭 MCP 传输层的 DNS rebinding Host/Origin 校验。
+
 在 Helix.json 中注册：
 
     "flight_search": {"type": "server", "enabled": true, "url": "http://<host>:8003/mcp"}

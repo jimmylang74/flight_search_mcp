@@ -35,6 +35,7 @@ from typing import Any, Optional
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from mcp.server.fastmcp import FastMCP  # noqa: E402
+from mcp.server.transport_security import TransportSecuritySettings  # noqa: E402
 
 try:
     # 以模块方式导入（如从工作区根目录 uvicorn mcp.flight_search_server:app）
@@ -88,6 +89,12 @@ CONFIG = load_config()
 HOST = os.environ.get("FLIGHT_MCP_HOST") or CONFIG["server"]["host"]
 PORT = int(os.environ.get("FLIGHT_MCP_PORT") or CONFIG["server"]["port"])
 
+
+# 内网部署：关闭 DNS rebinding Host/Origin 校验（非浏览器场景）
+TRANSPORT_SECURITY = TransportSecuritySettings(
+    enable_dns_rebinding_protection=False,
+)
+
 mcp = FastMCP(
     "flight-search",
     instructions=(
@@ -96,6 +103,7 @@ mcp = FastMCP(
     ),
     stateless_http=True,   # Streamable HTTP 无状态模式：每个请求独立，无会话跟踪
     json_response=True,    # 响应使用 JSON 而非 SSE 流
+    transport_security=TRANSPORT_SECURITY,
 )
 
 
