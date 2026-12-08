@@ -89,7 +89,9 @@ def print_result_list(payload: dict[str, Any]) -> None:
     if errors:
         print("\n错误:")
         for e in errors:
-            print(f"  - {e.get('来源', '')}: {e.get('错误', '')}")
+            source = e.get("来源", "")
+            message = e.get("错误") or e.get("说明") or ""
+            print(f"  - {source + ': ' if source else ''}{message}")
 
 
 async def call_search_flights(url: str, dep: str, dst: str, date: str) -> None:

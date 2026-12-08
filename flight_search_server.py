@@ -179,6 +179,11 @@ async def search_flights(出发城市: str, 目的城市: str, 日期: str) -> s
     if errors:
         result["错误"] = errors
 
+    # 统一按价格升序返回（与 README 描述一致；缺失/非法价格排在最后）
+    result["航班"].sort(
+        key=lambda f: f.get("价格") if isinstance(f.get("价格"), (int, float)) else float("inf")
+    )
+
     print(f"[flight] ===== tools/call search_flights 完成，总耗时 {_time.time()-_t0:.1f}s，航班 {len(result['航班'])} 条 ===== ", flush=True)
     return json.dumps(result, ensure_ascii=False)
 
